@@ -1,0 +1,369 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+#frame {
+    position: fixed;
+    zoom: 78%;
+}
+
+@property --swing-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+#character {
+    position: fixed;
+    width: 789.77px;
+    margin-left: 395px;
+    margin-top: 320px;
+    zoom: 55%;
+
+    transform-origin: top center;
+    transform: rotate(var(--swing-angle));
+    will-change: transform;
+
+    transition: --swing-angle 0.9s ease-in-out;
+}
+
+#character:hover {
+    animation: swing 1.6s ease-in-out infinite;
+}
+
+/* 
+cubic-bezier(0.22, 1, 0.36, 1)
+cubic-bezier(0.37, 0, 0.63, 1) */
+
+@keyframes swing {
+    0% {
+        --swing-angle: 0deg;
+    }
+
+    25% {
+        --swing-angle: 5deg;
+    }
+
+    75% {
+        --swing-angle: -5deg;
+    }
+
+    /* 75% {--swing-angle: deg; } */
+    100% {
+        --swing-angle: 0deg;
+    }
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 280px 2fr 100px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header aside"
+        "navbar main aside"
+        "navbar footer aside";
+    background-color: #F8F1E7;
+}
+
+nav {
+    top: 0;
+    position: fixed;
+    grid-area: navbar;
+    color: black;
+    padding-top: 220px;
+    padding-right: 40px;
+    padding-left: 40px;
+}
+
+header {
+    top: 0;
+    position: sticky;
+    grid-area: header;
+    height: 118px;
+    color: black;
+    padding: 1em;
+}
+
+main {
+    grid-area: main;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+
+    padding: 75px;
+    margin-left: 360px;
+    margin-top: 70px;
+    border: 10px solid #FF8DAA;
+    border-radius: 50px;
+    background-color: #4F382F;
+    margin-bottom: 35px;
+    margin-right: 70px;
+}
+
+main img {
+    max-width: 210px;
+    height: auto;
+    border: 10px solid #FF8DAA;
+    border-radius: 30px;
+}
+
+#portrait {
+    position: relative;
+}
+
+footer {
+    grid-area: footer;
+    background-color: #F8F1E7;
+    padding: 1em;
+}
+
+aside {
+    grid-area: aside;
+}
+
+a {
+    align-content: center;
+    text-align: center;
+}
+
+ul {
+    list-style-type: none;
+}
+
+li {
+    padding-bottom: 40px;
+    padding-top: 10px;
+}
+
+li a {
+    display: block;
+    font-family: "Nunito", sans-serif;
+    font-weight: 900;
+    font-size: 30px;
+    text-transform: uppercase;
+    color: #ff8daa;
+    background-color: #F8F1E7;
+    text-decoration: none;
+    width: 180px;
+    height: 80px;
+    border: 10px solid #ff8daa;
+    border-radius: 30px;
+
+    transition: transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+li a:hover {
+    transform: translateY(-6px);
+    border-color: #F8F1E7;
+    background-color: #FF8DAA;
+    color: #F8F1E7;
+}
+
+h2 {
+    color: #FF8DAA;
+    font-family: "Bitcount Grid Single";
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+h3 {
+    color: #FF8DAA;
+    font-family: "Bitcount Grid Single";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #F8F1E7;
+    text-align: justify;
+    font-family: Nunito;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 16px;
+    margin-bottom: 20px;
+    max-width: 260px;
+}
+
+#logo-name {
+    width: 789.77px;
+    height: 253px;
+    padding-left: 40px;
+    padding-top: 35px;
+    position: fixed;
+    zoom: 75%;
+}
+
+.carousel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    margin-bottom: 20px;
+
+    display: flex;
+    scroll-behavior: smooth;
+    anchor-name: --carousel;
+    scroll-snap-type: x mandatory;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel::scroll-button(right),
+.carousel::scroll-button(left) {
+    content: '>';
+    border: none;
+    background-color: #FF8DAA;
+    font-family: "Nunito";
+    font-size: 12px;
+    color: #F8F1E7;
+    height: 25px;
+    width: 25px;
+    border-radius: 100px;
+    padding-bottom: .1em;
+    cursor: pointer;
+    position: fixed;
+    position-anchor: --carousel;
+    position-area: center bottom;
+    translate: 25px;
+    margin-top: -25px;
+}
+
+.carousel::scroll-button(left) {
+    content: '<';
+    position-area: center bottom;
+    translate: -25px;
+}
+
+.card {
+    scroll-snap-align: start;
+
+    flex: 0 0 100%;
+    min-width: 100%;
+
+    height: 100%;
+    box-sizing: border-box;
+
+    background-color: pink;
+    padding: 0;
+    border-radius: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+main.contact-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center;
+    gap: 2rem;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+main.contact-main .text-group {
+    width: 100%;
+    max-width: 500px;
+    align-self: flex-start;
+}
+
+main.contact-main .text-group p {
+    max-width: 100%;
+
+}
+
+main.contact-main #resume {
+    display: block;
+    box-sizing: border-box;
+    width: 420px !important;
+    max-width: none !important;
+    height: auto !important;
+
+    position: relative;
+    z-index: 10;
+
+    transition: width 0.4s ease;
+}
+
+main.contact-main #resume:hover {
+    width: 520px !important;
+}
+
+.contact-main .contact-info {
+    margin-bottom: 5px;
+}
+
+main.gallery-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+
+    padding: 0px;
+
+    column-gap: 0px !important;
+
+
+    background-color: #4F382F;
+}
+
+.gallery-main .carousel {
+    grid-column: 1/-1 !important;
+    zoom: 100% !important;
+    border-radius: 0px;
+    margin-bottom: 30px;
+    margin-top: 40px;
+}
+
+.gallery-main .card {
+    scroll-snap-align: start;
+
+    flex: 0 0 100% !important;
+    max-width: 100%;
+
+    height: 100%;
+
+
+    background-color: #4F382F;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-main img {
+    max-width: 85% !important;
+    height: auto !important;
+    border-width: 0 !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+}
